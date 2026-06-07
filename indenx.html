@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Gift ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#0f0c29,#302b63,#ff6f91);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* main box */
+.box{
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:400px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:scale(0.8);}
+to{opacity:1; transform:scale(1);}
+}
+
+h1{
+margin-bottom:10px;
+}
+
+input{
+padding:12px;
+width:80%;
+border:none;
+border-radius:10px;
+outline:none;
+margin-top:15px;
+text-align:center;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4f8b;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff2e70;
+}
+
+/* hidden surprise */
+#surprise{
+display:none;
+animation:fadeIn 1s ease;
+}
+
+/* glow text */
+.glow{
+font-size:1.6rem;
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #fff;}
+to{text-shadow:0 0 20px #ff4f8b;}
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+top:-10px;
+font-size:16px;
+animation:fall 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px);}
+100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<div id="login">
+<h1>🔐 Enter Secret Code</h1>
+<p>Hint: Our special date ❤️</p>
+
+<input type="password" id="code" placeholder="Enter code">
+<br>
+<button onclick="checkCode()">Unlock Surprise</button>
+</div>
+
+<div id="surprise">
+<h1 class="glow">❤️ Surprise Unlocked ❤️</h1>
+<p>
+You are my most special person 🥹❤️<br><br>
+No matter how far we are…<br>
+I will always be with you 💖<br><br>
+Forever and Always ❤️
+</p>
+</div>
+
+</div>
+
+<script>
+function checkCode(){
+let code=document.getElementById("code").value;
+
+if(code==="04072024"){
+document.getElementById("login").style.display="none";
+document.getElementById("surprise").style.display="block";
+startHearts();
+}else{
+alert("Wrong Code ❌ Try again ❤️");
+}
+}
+
+/* soft hearts */
+function heart(){
+const h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*14+10)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),6000);
+}
+
+function startHearts(){
+setInterval(heart,600);
+}
+</script>
+
+</body>
+</html>
